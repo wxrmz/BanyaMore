@@ -1,0 +1,125 @@
+export type ExpenseBreakdownRow = { id: string; title: string; amount: number; comments: string[]; transactionIds: number[] };
+export type DailyReport = {
+  date: string;
+  income: number;
+  expense: number;
+  prepayments: number;
+  cashless: number;
+  terminal: number;
+  surrendered: number;
+  transactionCount: number;
+  expenses: ExpenseBreakdownRow[];
+  checks: Array<{ denomination: number; quantity: number; total: number }>;
+  unclassifiedChecks: number;
+};
+export type BathRecordSummary = {
+  id: number;
+  date: string;
+  start: string;
+  end: string;
+  state: 'past' | 'current' | 'future';
+  durationMinutes: number;
+  client: { name: string; phone: string; email: string };
+  bathTitle: string;
+  services: Array<{ id: number; title: string; price: number; discount: number; amount: number; total: number; isKitchen: boolean }>;
+  goods: Array<{ id: number; title: string; price: number; discount: number; amount: number; total: number }>;
+  payments: Array<{
+    id: number;
+    date: string;
+    amount: number;
+    account: string;
+    method: 'cash' | 'cashless';
+    kind: 'prepayment' | 'payment' | 'refund';
+  }>;
+  originalTotal: number;
+  discountTotal: number;
+  total: number;
+  prepaymentAmount: number;
+  paidAmount: number;
+  balance: number;
+  comment: string;
+  attendance: number;
+  prepaid: boolean;
+  paidFull: boolean;
+};
+export type BathSummary = {
+  id: 'small' | 'big-1' | 'big-2';
+  title: string;
+  shortTitle: string;
+  revenue: number;
+  prepayments: number;
+  kitchenRevenue: number;
+  kitchenOrders: Array<{ title: string; quantity: number }>;
+  kppChecks: number;
+  discounts: number;
+  records: BathRecordSummary[];
+};
+export type SalesRow = {
+  id: number;
+  title: string;
+  unitPrice: number;
+  quantity: number;
+  revenue: number;
+  stock: number | null;
+  stockUnit: string;
+};
+export type ConsumableRow = {
+  id: number;
+  title: string;
+  group: string;
+  used: number;
+  usedUnit: string;
+  stock: number | null;
+  stockUnit: string;
+};
+export type StandaloneKitchenOrder = {
+  id: string;
+  recordId: number;
+  date: string;
+  start: string;
+  client: { name: string; phone: string };
+  items: Array<{ id: number; title: string; quantity: number; unitPrice: number; total: number }>;
+  total: number;
+  comment: string;
+};
+export type StockRow = {
+  id: string;
+  goodId: number;
+  storageId: number;
+  storage: string;
+  group: string;
+  subgroup: string;
+  title: string;
+  unit: string;
+  stock: number;
+};
+export type DataIssue = {
+  id: string;
+  source: string;
+  period: string;
+  reason: 'unmapped' | 'unavailable' | 'permissions' | 'partial' | 'invalid';
+  message: string;
+};
+export type DataHealth = {
+  state: 'complete' | 'partial';
+  sources: Array<{ source: string; state: 'complete' | 'partial'; updatedAt: string }>;
+  issues: DataIssue[];
+};
+export type ReportRange = { from: string; to: string };
+export type AdminDashboard = {
+  ok: true;
+  date: string;
+  range: ReportRange;
+  report?: DailyReport;
+  recordsAvailable: boolean;
+  baths: BathSummary[];
+  kitchen?: { sold: SalesRow[]; consumables: ConsumableRow[]; standaloneOrders: StandaloneKitchenOrder[] };
+  additionalServices?: SalesRow[];
+  goods?: SalesRow[];
+  beer?: SalesRow[];
+  drinks?: SalesRow[];
+  stocks: StockRow[];
+  dataHealth: DataHealth;
+  copyText: { freeWindows: string; occupiedTimes: string; occupiedBaths: string };
+  generatedAt: string;
+};
